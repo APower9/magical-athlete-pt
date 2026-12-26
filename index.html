@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<meta name="description" content="Guia não oficial, em português, dos poderes dos 36 corredores de Magical Athlete.">
+<title>Magical Athlete: guia de poderes em português</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f3f5ee;--card:#fff;--ink:#17231f;--mut:#56645e;--line:#d5dcd3;--brand:#173f35;--on:#fff;--antes:#7a3fa0;--turno:#0b6e8f;--sempre:#b0440f;--sel:#f4c430}
+@media(prefers-color-scheme:dark){:root{--bg:#101815;--card:#1a2521;--ink:#edf3ef;--mut:#a3b2ab;--line:#31403a;--antes:#cf9cf0;--turno:#74c9e6;--sempre:#ff9d6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+header{background:var(--brand);color:var(--on);padding:18px 16px 14px}
+.w{max-width:1080px;margin:auto}
+h1{font-size:1.45rem;line-height:1.15;margin:0}
+header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--card);color:var(--ink)}
+.f{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+button{font:inherit;font-size:.9rem;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);white-space:nowrap;cursor:pointer}
+.f button[aria-pressed=true]{background:var(--brand);color:var(--on);border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+main{padding:14px 16px 40px}main.w{max-width:1112px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+article.s{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
+h2{font-size:1.15rem;margin:0;line-height:1.2}
+.pt{color:var(--mut);font-size:.9rem}
+.t{font-size:.85rem;font-weight:650}.antes{color:var(--antes)}.turno{color:var(--turno)}.sempre{color:var(--sempre)}
+article p{margin:0}.d{font-size:.88rem;color:var(--mut);border-top:1px solid var(--line);padding-top:6px}
+article button{margin-top:auto;align-self:flex-start}.s button{background:var(--sel);color:#17231f;border-color:var(--sel)}
+#a{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}#a:empty{display:none}
+#n{color:var(--mut);margin:0 0 10px;font-size:.9rem}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:650;padding:6px 0}
+li{margin:5px 0}footer{color:var(--mut);font-size:.85rem;margin-top:24px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Magical Athlete: poderes em português</h1><p>Guia de mesa não oficial. Marque quem está na corrida e consulte só esses.</p></div></header>
+<div class="bar"><div class="w"><input id="q" type="search" placeholder="Buscar por nome ou efeito" aria-label="Buscar corredor"><div class="f" id="f"></div></div></div>
+<main class="w">
+<div id="a"></div><p id="n" aria-live="polite"></p><div id="g"></div>
+<details><summary>Regras rápidas</summary><ul>
+<li><b>Partida:</b> 4 corridas. Cada jogador usa um corredor diferente por corrida, revelado ao mesmo tempo que os outros.</li>
+<li><b>Turno:</b> role o dado e ande esse número de casas. Esse é o movimento principal.</li>
+<li><b>Opcional ou obrigatório:</b> só é opcional o poder em que este guia diz "pode".</li>
+<li><b>Ordem dos efeitos:</b> primeiro a casa da pista, depois o jogador da vez, depois os demais em sentido horário.</li>
+<li><b>Tropeçar:</b> deite a peça. Ela perde o próximo movimento principal e se levanta nesse turno. Os poderes continuam valendo.</li>
+<li><b>Teleportar:</b> troca a peça de lugar sem contar como movimento nem como passar por alguém.</li>
+<li><b>Fim da corrida:</b> acaba quando o segundo corredor cruza a chegada. Os dois primeiros pontuam.</li>
+<li><b>Próxima corrida:</b> começa quem ficou mais atrás ou foi eliminado primeiro.</li></ul></details>
+<footer>Projeto de fã, sem vínculo com a CMYK ou com os autores do jogo. Os textos são resumos próprios das regras e não substituem as cartas: em caso de diferença, vale a carta. É preciso ter o jogo para jogar.</footer>
+</main>
+<script>
+// [nome na carta, tradução livre, momento, resumo, dúvida/observação]
+const R=[
+["Alchemist","Alquimista","turno","Tirou 1 ou 2 no movimento principal? Pode andar 4 no lugar."],
+["Baba Yaga","Baba Yaga","sempre","Dividir casa com ela derruba: tropeça quem para onde ela está e também quem já estava na casa em que ela para."],
+["Banana","Banana","sempre","Quem passa por ela tropeça ao terminar o movimento."],
+["Blimp","Dirigível","turno","Começa o turno antes da segunda curva: +3 no movimento principal. Da segunda curva em diante: -1."],
+["Centaur","Centauro","sempre","Cada corredor que ele ultrapassa recua 2 casas.","Ninguém recua para antes da largada."],
+["Cheerleader","Líder de torcida","turno","Antes do movimento principal, pode fazer o último colocado andar 2. Se fizer, ela anda 1.","Com empate em último, todos os empatados andam."],
+["Coach","Treinador","sempre","Todos que estão na casa dele, ele incluído, têm +1 no movimento principal."],
+["Copycat","Imitador","sempre","Tem sempre o poder de quem está na liderança.","Se houver empate na frente, quem controla escolhe. Não copia poderes de antes da corrida."],
+["Dicemonger","Mercador de dados","sempre","Qualquer corredor pode rolar de novo o movimento principal, uma vez por turno. Quando outro faz isso, ele anda 1."],
+["Duelist","Duelista","sempre","Ao dividir casa com alguém, pode chamar um duelo: os dois rolam e o maior resultado anda 2. Empate é do Duelista.","Vale fora do seu turno, mas não no meio de uma ação."],
+["Egg","Ovo","antes","Compra 3 corredores, escolhe 1 e usa o poder dele nesta corrida."],
+["Flip Flop","Chinelo / vira-volta","turno","Em vez de rolar, pode trocar de lugar com outro corredor.","A troca é um teleporte."],
+["Genius","Gênio","turno","Tenta adivinhar a própria rolagem do movimento principal. Se acertar, joga mais um turno em seguida."],
+["Gunk","Gosma","sempre","Os outros corredores têm -1 no movimento principal.","O número do dado não muda: um 6 continua sendo 6 para outros poderes."],
+["Hare","Lebre","turno","+2 no movimento principal. Se começar o turno sozinha na frente, não faz o movimento principal."],
+["Heckler","Provocador","sempre","Quando alguém termina o turno a no máximo 1 casa de onde começou, ele anda 2."],
+["Huge Baby","Bebezão","sempre","Ninguém divide casa com ele: quem ficaria ali vai para a casa logo atrás.","Não vale na largada. Ser empurrado não conta como movimento."],
+["Hypnotist","Hipnotizador","turno","Antes do movimento principal, pode teleportar um corredor para a própria casa."],
+["Inchworm","Lagarta mede-palmos","sempre","Quando outro corredor tira 1 no movimento principal, ele não anda e a lagarta anda 1."],
+["Lackey","Capanga","sempre","Quando outro corredor tira 6 no movimento principal, o Capanga anda 2 antes dele."],
+["Leaptoad","Sapo saltador","sempre","Ao se mover, pula as casas ocupadas sem contá-las."],
+["Legs","Pernas","turno","Pode andar 5 em vez de rolar.","Conta como movimento principal, então bônus e penalidades valem."],
+["Lovable Loser","Perdedor adorável","turno","Se estiver sozinho em último antes do movimento principal, ganha uma ficha de 1 ponto."],
+["Magician","Mágico","turno","Pode rolar de novo o movimento principal até 2 vezes. Vale o último resultado."],
+["Mastermind","Mente mestra","turno","No início do seu primeiro turno, aposta em quem vencerá. Se acertar, a corrida acaba na hora e ele fica em 2º.","Se apostar em si e vencer, leva o 1º e o 2º lugar."],
+["M.O.U.T.H.","B.O.C.A.","sempre","Ao parar numa casa com exatamente um outro corredor, elimina esse corredor da corrida."],
+["Party Animal","Festeiro","turno","Antes do movimento principal, todos andam 1 casa na direção dele. Depois, ganha +1 por corredor que estiver na sua casa."],
+["Rocket Scientist","Cientista de foguetes","turno","Pode dobrar o resultado do movimento principal. Se dobrar, tropeça depois de andar."],
+["Romantic","Romântico","sempre","Quando qualquer corredor para numa casa com exatamente um outro, o Romântico anda 2."],
+["Scoocher","Arrasta-pé","sempre","Anda 1 cada vez que o poder de outro corredor acontece."],
+["Sisyphus","Sísifo","antes","Começa a corrida com 4 fichas de 1 ponto. Cada 6 no movimento principal o teleporta à largada e custa 1 ficha.","As fontes divergem sobre ele ainda andar depois de voltar à largada. Confira a carta."],
+["Skipper","Fura-fila","sempre","Quando alguém tira 1 no movimento principal, ele joga em seguida, e a ordem continua a partir dele."],
+["Stickler","Certinho","sempre","Os outros só cruzam a chegada com o número exato. Se for passar do ponto, o corredor não anda."],
+["Suckerfish","Rêmora","sempre","Quando alguém sai da casa dele, pode ir junto até a casa em que esse corredor parar."],
+["Third Wheel","Vela","turno","Antes do movimento principal, pode se teleportar para uma casa com exatamente 2 corredores."],
+["Twin","Gêmeo","antes","Escolhe um corredor que já venceu uma corrida nesta partida e usa o poder dele.","As fontes consultadas não explicam o caso da primeira corrida."]
+];
+const M={antes:"Antes da corrida",turno:"No próprio turno",sempre:"A qualquer momento"},
+F=[["todos","Todos"],["corrida","Na corrida"],["antes",M.antes],["turno",M.turno],["sempre",M.sempre]],
+$=i=>document.getElementById(i),norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),
+parse=s=>(s||"").split(",").filter(x=>x!==""&&R[+x]).map(Number);
+let f="todos",sel;
+const h=location.hash.match(/^#corrida=([\d,]+)$/);
+try{sel=new Set(parse(h?h[1]:localStorage.corrida))}catch{sel=new Set(h?parse(h[1]):[])}
+if(h&&sel.size)f="corrida";
+function save(){try{localStorage.corrida=[...sel]}catch{}if(location.hash)history.replaceState(null,"",location.pathname)}
+function draw(){
+ $("f").innerHTML=F.map(([k,t])=>`<button data-f="${k}" aria-pressed="${k===f}">${t}${k==="corrida"?` (${sel.size})`:""}</button>`).join("");
+ $("a").innerHTML=f==="corrida"&&sel.size?'<button id="sh">Compartilhar corrida</button><button id="cl">Limpar corrida</button>':"";
+ const q=norm($("q").value.trim()),l=R.map((r,i)=>[r,i]).filter(([r,i])=>(f==="todos"||(f==="corrida"?sel.has(i):r[2]===f))&&(!q||norm(r.join(" ")).includes(q)));
+ $("n").textContent=l.length?`${l.length} ${l.length===1?"corredor":"corredores"}`:f==="corrida"&&!sel.size?"Nenhum corredor marcado. Em Todos, toque em “Pôr na corrida”.":"Nenhum corredor encontrado.";
+ $("g").innerHTML=l.map(([r,i])=>`<article class="${sel.has(i)?"s":""}"><div><h2>${r[0]}</h2><span class="pt">${r[1]}</span></div><span class="t ${r[2]}">${M[r[2]]}</span><p>${r[3]}</p>${r[4]?`<p class="d">${r[4]}</p>`:""}<button data-i="${i}" aria-pressed="${sel.has(i)}" aria-label="${r[0]}: na corrida">${sel.has(i)?"Na corrida":"Pôr na corrida"}</button></article>`).join("");
+}
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.f){f=b.dataset.f;draw();scrollTo(0,0)}
+ else if(b.dataset.i){const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);save();draw();document.querySelector(`[data-i="${i}"]`)?.focus({preventScroll:true})}
+ else if(b.id==="cl"){sel.clear();save();draw()}
+ else if(b.id==="sh"){const url=location.href.split("#")[0]+"#corrida="+[...sel];
+  try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);b.textContent="Link copiado"}}catch(x){if(x.name!=="AbortError")b.textContent="Não foi possível compartilhar"}}
+});
+$("q").addEventListener("input",draw);
+addEventListener("hashchange",()=>location.reload());
+draw();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
