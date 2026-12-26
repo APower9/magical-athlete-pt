@@ -28,6 +28,7 @@ main{padding:14px 16px 40px}main.w{max-width:1112px}
 article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
 article.s{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
 h2{font-size:1.15rem;margin:0;line-height:1.2}
+.h{display:flex;gap:12px;align-items:center}.ic{width:56px;height:56px;flex:none}
 .pt{color:var(--mut);font-size:.9rem}
 .t{font-size:.85rem;font-weight:650}.antes{color:var(--antes)}.turno{color:var(--turno)}.sempre{color:var(--sempre)}
 article p{margin:0}.d{font-size:.88rem;color:var(--mut);border-top:1px solid var(--line);padding-top:6px}
@@ -39,6 +40,17 @@ li{margin:5px 0}footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-avanca" viewBox="0 0 64 64"><path d="M33 3c17-1 28 11 28 28S50 61 32 61 3 50 3 33 15 4 33 3z" fill="#4fae7b"/><path d="M12 24c3-7 8-11 14-13" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(2 3)" fill="#2f7f55" stroke="#2f7f55"><path d="M17 28h14v-9l17 13-17 13v-9H17z" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g><g fill="#fff6e3" stroke="#fff6e3"><path d="M17 28h14v-9l17 13-17 13v-9H17z" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></symbol>
+<symbol id="i-atrasa" viewBox="0 0 64 64"><path d="M33 3c17-1 28 11 28 28S50 61 32 61 3 50 3 33 15 4 33 3z" fill="#e58a4e"/><path d="M12 24c3-7 8-11 14-13" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(2 3)" fill="#b45f28" stroke="#b45f28"><g transform="matrix(-1 0 0 1 64 0)"><path d="M17 28h14v-9l17 13-17 13v-9H17z" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></g><g fill="#fff6e3" stroke="#fff6e3"><g transform="matrix(-1 0 0 1 64 0)"><path d="M17 28h14v-9l17 13-17 13v-9H17z" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></g></symbol>
+<symbol id="i-dado" viewBox="0 0 64 64"><path d="M33 3c17-1 28 11 28 28S50 61 32 61 3 50 3 33 15 4 33 3z" fill="#5a9bd8"/><path d="M12 24c3-7 8-11 14-13" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(2 3)" fill="#3570a8" stroke="#3570a8"><rect x="19" y="19" width="26" height="26" rx="6" stroke-width="3"/></g><g fill="#fff6e3" stroke="#fff6e3"><rect x="19" y="19" width="26" height="26" rx="6" stroke-width="3"/></g><circle cx="25" cy="25" r="3.4" fill="#3570a8"/><circle cx="39" cy="25" r="3.4" fill="#3570a8"/><circle cx="32" cy="32" r="3.4" fill="#3570a8"/><circle cx="25" cy="39" r="3.4" fill="#3570a8"/><circle cx="39" cy="39" r="3.4" fill="#3570a8"/></symbol>
+<symbol id="i-derruba" viewBox="0 0 64 64"><path d="M33 3c17-1 28 11 28 28S50 61 32 61 3 50 3 33 15 4 33 3z" fill="#e0645c"/><path d="M12 24c3-7 8-11 14-13" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(2 3)" fill="#a93d37" stroke="#a93d37"><g transform="rotate(78 32 35)"><circle cx="32" cy="23" r="7" stroke="none"/><path d="M25 46c0-9 3-14 7-14s7 5 7 14z" stroke-width="4" stroke-linejoin="round"/></g></g><g fill="#fff6e3" stroke="#fff6e3"><g transform="rotate(78 32 35)"><circle cx="32" cy="23" r="7" stroke="none"/><path d="M25 46c0-9 3-14 7-14s7 5 7 14z" stroke-width="4" stroke-linejoin="round"/></g></g></symbol>
+<symbol id="i-portal" viewBox="0 0 64 64"><path d="M33 3c17-1 28 11 28 28S50 61 32 61 3 50 3 33 15 4 33 3z" fill="#9a78d0"/><path d="M12 24c3-7 8-11 14-13" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(2 3)" fill="#6c4ba3" stroke="#6c4ba3"><g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M18 29a14 14 0 0 1 25-6M46 35a14 14 0 0 1-25 6"/><path d="M44 14v10H34M20 50V40h10"/></g></g><g fill="#fff6e3" stroke="#fff6e3"><g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M18 29a14 14 0 0 1 25-6M46 35a14 14 0 0 1-25 6"/><path d="M44 14v10H34M20 50V40h10"/></g></g></symbol>
+<symbol id="i-copia" viewBox="0 0 64 64"><path d="M33 3c17-1 28 11 28 28S50 61 32 61 3 50 3 33 15 4 33 3z" fill="#45aeb0"/><path d="M12 24c3-7 8-11 14-13" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(2 3)" fill="#267c7e" stroke="#267c7e"><g transform="translate(-9 0)"><circle cx="32" cy="23" r="7" stroke="none"/><path d="M25 46c0-9 3-14 7-14s7 5 7 14z" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(9 0)"><circle cx="32" cy="23" r="7" stroke="none"/><path d="M25 46c0-9 3-14 7-14s7 5 7 14z" stroke-width="4" stroke-linejoin="round"/></g></g><g fill="#fff6e3" stroke="#fff6e3"><g transform="translate(-9 0)"><circle cx="32" cy="23" r="7" stroke="none"/><path d="M25 46c0-9 3-14 7-14s7 5 7 14z" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(9 0)"><circle cx="32" cy="23" r="7" stroke="none"/><path d="M25 46c0-9 3-14 7-14s7 5 7 14z" stroke-width="4" stroke-linejoin="round"/></g></g></symbol>
+<symbol id="i-pontos" viewBox="0 0 64 64"><path d="M33 3c17-1 28 11 28 28S50 61 32 61 3 50 3 33 15 4 33 3z" fill="#e9b93a"/><path d="M12 24c3-7 8-11 14-13" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(2 3)" fill="#b0851a" stroke="#b0851a"><circle cx="32" cy="32" r="15" stroke-width="3"/></g><g fill="#fff6e3" stroke="#fff6e3"><circle cx="32" cy="32" r="15" stroke-width="3"/></g><path d="M28 27l5-3v16" fill="none" stroke="#b0851a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-extra" viewBox="0 0 64 64"><path d="M33 3c17-1 28 11 28 28S50 61 32 61 3 50 3 33 15 4 33 3z" fill="#dd77a8"/><path d="M12 24c3-7 8-11 14-13" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(2 3)" fill="#a84a79" stroke="#a84a79"><path d="M17 21l13 11-13 11zM34 21l13 11-13 11z" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g><g fill="#fff6e3" stroke="#fff6e3"><path d="M17 21l13 11-13 11zM34 21l13 11-13 11z" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></symbol>
+<symbol id="i-barra" viewBox="0 0 64 64"><path d="M33 3c17-1 28 11 28 28S50 61 32 61 3 50 3 33 15 4 33 3z" fill="#7d8a94"/><path d="M12 24c3-7 8-11 14-13" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(2 3)" fill="#525e67" stroke="#525e67"><path d="M20 46V25M44 46V25" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="14" y="22" width="36" height="12" rx="4" stroke-width="3"/></g><g fill="#fff6e3" stroke="#fff6e3"><path d="M20 46V25M44 46V25" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="14" y="22" width="36" height="12" rx="4" stroke-width="3"/></g><path d="M22 33l5-10M34 33l5-10" stroke="#525e67" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
 <header><div class="w"><h1>Magical Athlete: poderes em português</h1><p>Guia de mesa não oficial. Marque quem está na corrida e consulte só esses.</p></div></header>
 <div class="bar"><div class="w"><input id="q" type="search" placeholder="Buscar por nome ou efeito" aria-label="Buscar corredor"><div class="f" id="f"></div></div></div>
 <main class="w">
@@ -94,6 +106,17 @@ const R=[
 ["Third Wheel","Vela","turno","Antes do movimento principal, pode se teleportar para uma casa com exatamente 2 corredores."],
 ["Twin","Gêmeo","antes","Escolhe um corredor que já venceu uma corrida nesta partida e usa o poder dele.","As fontes consultadas não explicam o caso da primeira corrida."]
 ];
+// efeito (ícone próprio) -> [rótulo, corredores]
+const E={avanca:["Anda mais","Blimp,Cheerleader,Coach,Hare,Heckler,Lackey,Leaptoad,Legs,Party Animal,Romantic,Scoocher,Suckerfish"],
+atrasa:["Atrasa os outros","Centaur,Gunk"],
+dado:["Mexe no dado","Alchemist,Dicemonger,Duelist,Magician,Rocket Scientist"],
+derruba:["Derruba","Baba Yaga,Banana"],
+portal:["Teleporta ou troca","Flip Flop,Hypnotist,Third Wheel"],
+copia:["Copia poder","Copycat,Egg,Twin"],
+pontos:["Ganha pontos","Lovable Loser,Mastermind,Sisyphus"],
+extra:["Joga de novo","Genius,Skipper"],
+barra:["Barra os outros","Huge Baby,Inchworm,M.O.U.T.H.,Stickler"]},
+X=n=>Object.keys(E).find(k=>E[k][1].split(",").includes(n));
 const M={antes:"Antes da corrida",turno:"No próprio turno",sempre:"A qualquer momento"},
 F=[["todos","Todos"],["corrida","Na corrida"],["antes",M.antes],["turno",M.turno],["sempre",M.sempre]],
 $=i=>document.getElementById(i),norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),
@@ -106,9 +129,9 @@ function save(){try{localStorage.corrida=[...sel]}catch{}if(location.hash)histor
 function draw(){
  $("f").innerHTML=F.map(([k,t])=>`<button data-f="${k}" aria-pressed="${k===f}">${t}${k==="corrida"?` (${sel.size})`:""}</button>`).join("");
  $("a").innerHTML=f==="corrida"&&sel.size?'<button id="sh">Compartilhar corrida</button><button id="cl">Limpar corrida</button>':"";
- const q=norm($("q").value.trim()),l=R.map((r,i)=>[r,i]).filter(([r,i])=>(f==="todos"||(f==="corrida"?sel.has(i):r[2]===f))&&(!q||norm(r.join(" ")).includes(q)));
+ const q=norm($("q").value.trim()),l=R.map((r,i)=>[r,i]).filter(([r,i])=>(f==="todos"||(f==="corrida"?sel.has(i):r[2]===f))&&(!q||norm(r.join(" ")+" "+E[X(r[0])][0]).includes(q)));
  $("n").textContent=l.length?`${l.length} ${l.length===1?"corredor":"corredores"}`:f==="corrida"&&!sel.size?"Nenhum corredor marcado. Em Todos, toque em “Pôr na corrida”.":"Nenhum corredor encontrado.";
- $("g").innerHTML=l.map(([r,i])=>`<article class="${sel.has(i)?"s":""}"><div><h2>${r[0]}</h2><span class="pt">${r[1]}</span></div><span class="t ${r[2]}">${M[r[2]]}</span><p>${r[3]}</p>${r[4]?`<p class="d">${r[4]}</p>`:""}<button data-i="${i}" aria-pressed="${sel.has(i)}" aria-label="${r[0]}: na corrida">${sel.has(i)?"Na corrida":"Pôr na corrida"}</button></article>`).join("");
+ $("g").innerHTML=l.map(([r,i])=>`<article class="${sel.has(i)?"s":""}"><div class="h"><svg class="ic" aria-hidden="true"><use href="#i-${X(r[0])}"/></svg><div><h2>${r[0]}</h2><span class="pt">${r[1]}</span></div></div><span class="t"><span>${E[X(r[0])][0]}</span> · <span class="${r[2]}">${M[r[2]]}</span></span><p>${r[3]}</p>${r[4]?`<p class="d">${r[4]}</p>`:""}<button data-i="${i}" aria-pressed="${sel.has(i)}" aria-label="${r[0]}: na corrida">${sel.has(i)?"Na corrida":"Pôr na corrida"}</button></article>`).join("");
 }
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.f){f=b.dataset.f;draw();scrollTo(0,0)}
