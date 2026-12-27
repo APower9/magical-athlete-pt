@@ -1,7 +1,7 @@
 // Rede primeiro (sempre atualizado); cache quando estiver offline.
-const C = "guia-v1";
-self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(["./", "manifest.webmanifest", "icon.svg"])).then(() => self.skipWaiting())));
-self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+const C = "guia-v2";
+self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(["./", "art.js", "manifest.webmanifest", "icon.svg"])).then(() => self.skipWaiting())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("guia-") && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || !e.request.url.startsWith(self.registration.scope)) return;
   e.respondWith(fetch(e.request).then(r => {
