@@ -33,6 +33,9 @@ article{overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 420p
 .art{margin:-14px -14px 6px;aspect-ratio:8/5;overflow:hidden}.art svg,.art img{display:block;width:100%;height:100%;object-fit:cover}
 .k{filter:drop-shadow(3px 4px 0 rgba(0,0,0,.24))}
 .b{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}.s [data-n]{background:var(--sel);color:#17231f;border-color:var(--sel)}
+#n.bom{background:#1f6b45}button:disabled{opacity:.55;cursor:default}footer button{margin-top:12px}
+dialog{width:min(420px,calc(100vw - 32px));border:0;border-radius:10px;padding:20px;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;margin-top:12px}dialog p{margin:8px 0 0}#erro{color:var(--sempre)}#ok{background:var(--brand);color:var(--on)}
 .pt{color:var(--mut);font-size:.9rem}
 article p{margin:0}
 #n{color:var(--mut);margin:0 0 10px}#n:empty{display:none}#n.av{position:fixed;left:16px;right:16px;bottom:16px;z-index:3;max-width:560px;margin:auto;padding:12px 16px;border-radius:8px;background:#8f2318;color:#fff}
@@ -56,7 +59,10 @@ footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 <div class="bar"><div class="w"><input id="q" type="search" placeholder="Buscar por nome ou efeito" aria-label="Buscar corredor"><div class="f" id="f"></div></div></div>
 <main class="w">
 <p id="n" aria-live="polite"></p><div id="g"></div><input id="arq" type="file" accept="image/*" hidden>
-<footer>Projeto de fã, sem vínculo com a CMYK ou com os autores do jogo. As ilustrações são originais deste projeto. As imagens que você trocar ficam só no seu aparelho. Os textos são resumos próprios das regras e não substituem as cartas: em caso de diferença, vale a carta. É preciso ter o jogo para jogar: <a href="https://www.cmyk.games/products/magical-athlete" target="_blank" rel="noopener">página oficial do Magical Athlete na CMYK</a>.</footer>
+<dialog id="login" aria-labelledby="lt"><form id="form"><h2 id="lt">Entrar como editor</h2><p>A imagem que você trocar aparece para todos. Use só imagens suas ou com licença de uso.</p>
+<label>E-mail<input id="email" type="email" autocomplete="username" required></label><label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+<p id="erro" role="alert"></p><div class="b"><button id="ok">Entrar</button><button type="button" id="fechar">Cancelar</button></div></form></dialog>
+<footer>Projeto de fã, sem vínculo com a CMYK ou com os autores do jogo. As ilustrações são originais deste projeto, salvo as que um editor trocou. Os textos são resumos próprios das regras e não substituem as cartas: em caso de diferença, vale a carta. É preciso ter o jogo para jogar: <a href="https://www.cmyk.games/products/magical-athlete" target="_blank" rel="noopener">página oficial do Magical Athlete na CMYK</a>.<br><button id="entrar">Entrar como editor</button></footer>
 </main>
 <script src="art.js"></script>
 <script>
@@ -114,29 +120,52 @@ const $=i=>document.getElementById(i),norm=s=>s.normalize("NFD").replace(/[\u030
 let mao=new Set,so=false; // mao: nomes das cartas do jogador, salvos neste aparelho
 try{mao=new Set(JSON.parse(localStorage.mao||"[]").filter(n=>R.some(r=>r[0]===n)));so=mao.size>0}catch{}
 function save(){try{localStorage.mao=JSON.stringify([...mao])}catch{}}
-// Imagens trocadas pelo jogador: ficam só neste aparelho (IndexedDB), nunca são enviadas.
-const fotos=new Map;let alvo="",aviso="";
-const db=new Promise((ok,no)=>{const q=indexedDB.open("cartas",1);q.onupgradeneeded=()=>q.result.createObjectStore("img");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
-db.catch(()=>{});
-const tx=async(m,f)=>{const d=await db;return new Promise((ok,no)=>{const x=d.transaction("img",m),q=f(x.objectStore("img"));x.oncomplete=()=>ok(q.result);x.onerror=x.onabort=()=>no(x.error)})};
-function foto(n,b){if(fotos.has(n))URL.revokeObjectURL(fotos.get(n));b?fotos.set(n,URL.createObjectURL(b)):fotos.delete(n)}
+// Imagens públicas no Supabase. A chave publishable pode ficar no código: quem protege é o RLS (supabase/schema.sql).
+const SB="https://qdrowqjwxmreywqctkzm.supabase.co",KEY="sb_publishable_xH-b8eyfBQTs9-8qgzM3TA_elsLvPVG";
+const fotos=new Map;let alvo="",aviso="",ok=false,ocup="",ed=false,ses=null; // fotos: carta -> arquivo; ed: é editor
+const nome=n=>R.some(r=>r[0]===n),url=a=>`${SB}/storage/v1/object/public/cartas/${a}`;
+function por(l){fotos.clear();for(const x of l)if(nome(x.carta)&&/^[a-z0-9-]+\.jpg$/.test(x.arquivo))fotos.set(x.carta,x.arquivo)}
+async function api(c,o={},auth=true){
+ const h={apikey:KEY,...o.headers};if(auth&&ses)h.Authorization="Bearer "+await token();
+ const q=await fetch(SB+c,{...o,headers:h});if(!q.ok)throw Object.assign(Error("api"),{status:q.status});
+ const t=await q.text();return t?JSON.parse(t):null}
+const J={"Content-Type":"application/json"};
+function sessao(d){ses=d&&{a:d.access_token,r:d.refresh_token,e:Date.now()+d.expires_in*1e3};try{ses?localStorage.ses=JSON.stringify(ses):localStorage.removeItem("ses")}catch{}}
+let ren;
+async function token(){
+ if(ses.e-Date.now()<6e4)await(ren??=api("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:J,body:JSON.stringify({refresh_token:ses.r})},false)
+  .then(sessao,e=>{if(e.status>=400&&e.status<500){sessao(null);ed=false}throw e}).finally(()=>ren=null));
+ return ses.a}
+const souEditor=async()=>(await api("/rest/v1/editores?select=user_id")).length>0;
+async function carregar(){const l=await api("/rest/v1/cartas_img?select=carta,arquivo",{cache:"no-store"},false);por(l);try{localStorage.imgs=JSON.stringify(l)}catch{}}
+function falha(e,m){aviso=!ses?"Sua sessão acabou. Entre de novo.":e.status===401||e.status===403?"Sua conta não tem permissão para trocar imagens.":m;ok=false}
+const apagar=a=>api("/storage/v1/object/cartas/"+a,{method:"DELETE"}).catch(()=>{}); // sobra de arquivo não afeta o app
 async function trocar(n,file){
- let b;aviso="";
+ if(ocup)return;let b;aviso="";ocup=n;draw();
  try{const i=await createImageBitmap(file),z=Math.min(1,960/Math.max(i.width,i.height)),v=document.createElement("canvas");v.width=Math.max(1,Math.round(i.width*z));v.height=Math.max(1,Math.round(i.height*z));
   const x=v.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,v.width,v.height);x.drawImage(i,0,0,v.width,v.height);b=await new Promise(o=>v.toBlob(o,"image/jpeg",.85));if(!b)throw 0}
- catch{aviso="Não consegui abrir esse arquivo. Use uma imagem JPG, PNG ou WebP.";draw();return}
- foto(n,b);
- try{await tx("readwrite",s=>s.put(b,n))}catch{aviso="A imagem foi trocada, mas este navegador não deixou salvar. Ela some ao fechar a página."}
- draw();
-}
-async function original(n){aviso="";try{await tx("readwrite",s=>s.delete(n));foto(n)}catch{aviso="Não consegui voltar à ilustração original. Tente de novo."}draw()}
+ catch{ocup="";ok=false;aviso="Não consegui abrir esse arquivo. Use uma imagem JPG, PNG ou WebP.";draw();return}
+ const novo=norm(n).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now()+".jpg",velho=fotos.get(n);let subiu=false;
+ try{
+  await api("/storage/v1/object/cartas/"+novo,{method:"POST",headers:{"Content-Type":"image/jpeg","cache-control":"max-age=31536000"},body:b});subiu=true;
+  await api("/rest/v1/cartas_img?on_conflict=carta",{method:"POST",headers:{...J,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({carta:n,arquivo:novo,atualizado_em:new Date().toISOString()})});
+  fotos.set(n,novo);ok=true;aviso=`Imagem de ${n} publicada para todos.`;if(velho)apagar(velho)
+ }catch(e){falha(e,"Não consegui publicar a imagem. Verifique a internet e tente de novo.");if(subiu)apagar(novo)}
+ ocup="";draw()}
+async function original(n){
+ if(ocup)return;aviso="";ocup=n;draw();const velho=fotos.get(n);
+ try{const l=await api("/rest/v1/cartas_img?carta=eq."+encodeURIComponent(n),{method:"DELETE",headers:{Prefer:"return=representation"}});
+  if(!l.length)throw{status:403};fotos.delete(n);ok=true;aviso=`${n} voltou à ilustração original para todos.`;apagar(velho)}
+ catch(e){falha(e,"Não consegui voltar à original. Verifique a internet e tente de novo.")}
+ ocup="";draw()}
 function draw(){
  $("f").innerHTML=`<button id="todas" aria-pressed="${!so}">Todas</button><button id="minha" aria-pressed="${so}">Minha mão (${mao.size})</button>${so&&mao.size?'<button id="limpar">Esvaziar mão</button>':""}`;
  const q=norm($("q").value.trim()),l=R.filter(r=>(!so||mao.has(r[0]))&&(!q||norm(r.join(" ")+" "+E[X(r[0])][0]).includes(q)));
- $("n").className=aviso?"av":"";$("n").textContent=aviso||(l.length?"":so&&!mao.size?"Sua mão está vazia. Em Todas, toque em “Tenho na mão” nas suas cartas.":"Nenhuma carta encontrada.");
- $("g").innerHTML=l.map(r=>{const m=mao.has(r[0]);return`<article class="${m?"s":""}"><div class="art">${fotos.has(r[0])?`<img src="${fotos.get(r[0])}" alt="">`:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[r[0]]}</svg>`}</div><div class="h"><svg class="ic" role="img" aria-label="${E[X(r[0])][0]}"><use href="#i-${X(r[0])}"/></svg><div><h2>${r[0]}</h2><span class="pt">${r[1]}</span></div></div><p>${r[3]}</p>${r[4]?`<p>${r[4]}</p>`:""}<div class="b"><button data-n="${r[0]}" aria-label="${m?"Tirar da mão":"Tenho na mão"}: ${r[0]}">${m?"Tirar da mão":"Tenho na mão"}</button><button data-t="${r[0]}" aria-label="Trocar img: ${r[0]}">Trocar img</button>${fotos.has(r[0])?`<button data-o="${r[0]}" aria-label="Voltar à original: ${r[0]}">Voltar à original</button>`:""}</div></article>`}).join("");
+ $("n").className=aviso?(ok?"av bom":"av"):"";$("entrar").textContent=ses?"Sair":"Entrar como editor";$("n").textContent=aviso||(l.length?"":so&&!mao.size?"Sua mão está vazia. Em Todas, toque em “Tenho na mão” nas suas cartas.":"Nenhuma carta encontrada.");
+ $("g").innerHTML=l.map(r=>{const m=mao.has(r[0]);return`<article class="${m?"s":""}"><div class="art">${fotos.has(r[0])?`<img src="${url(fotos.get(r[0]))}" data-c="${r[0]}" crossorigin="anonymous" loading="lazy" alt="">`:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[r[0]]}</svg>`}</div><div class="h"><svg class="ic" role="img" aria-label="${E[X(r[0])][0]}"><use href="#i-${X(r[0])}"/></svg><div><h2>${r[0]}</h2><span class="pt">${r[1]}</span></div></div><p>${r[3]}</p>${r[4]?`<p>${r[4]}</p>`:""}<div class="b"><button data-n="${r[0]}" aria-label="${m?"Tirar da mão":"Tenho na mão"}: ${r[0]}">${m?"Tirar da mão":"Tenho na mão"}</button>${ed?`<button data-t="${r[0]}" ${ocup?"disabled":""} aria-label="Trocar img: ${r[0]}">${ocup===r[0]?"Enviando…":"Trocar img"}</button>`:""}${ed&&fotos.has(r[0])?`<button data-o="${r[0]}" ${ocup?"disabled":""} aria-label="Voltar à original: ${r[0]}">Voltar à original</button>`:""}</div></article>`}).join("");
 }
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("dialog"))return;const n=b.dataset.n;
+ if(b.id==="entrar"){if(ses){api("/auth/v1/logout?scope=local",{method:"POST"}).catch(()=>{});sessao(null);ed=false;aviso="";draw()}else{$("erro").textContent="";$("login").showModal()}return}
  if(b.dataset.t){alvo=b.dataset.t;$("arq").value="";$("arq").click();return}
  if(b.dataset.o){original(b.dataset.o);return}
  aviso="";
@@ -147,7 +176,19 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 $("q").addEventListener("input",()=>{aviso="";draw()});
 $("arq").addEventListener("change",e=>{const a=e.target.files[0];if(a)trocar(alvo,a)});
 draw();
-(async()=>{try{const ks=await tx("readonly",s=>s.getAllKeys()),bs=await tx("readonly",s=>s.getAll());ks.forEach((n,i)=>fotos.has(n)||foto(n,bs[i]));if(ks.length)draw()}catch{}})();
+document.addEventListener("error",e=>{const n=e.target.dataset?.c;if(n){fotos.delete(n);draw()}},true); // imagem fora do ar: usa a ilustração
+$("fechar").onclick=()=>$("login").close();
+$("form").addEventListener("submit",async e=>{e.preventDefault();$("ok").disabled=true;$("erro").textContent="";
+ try{sessao(await api("/auth/v1/token?grant_type=password",{method:"POST",headers:J,body:JSON.stringify({email:$("email").value.trim(),password:$("senha").value})},false));
+  ed=await souEditor();if(!ed){sessao(null);$("erro").textContent="Essa conta existe, mas não está na lista de editores."}
+  else{$("login").close();ok=true;aviso="Pronto. Agora você pode trocar as imagens.";draw()}}
+ catch(x){sessao(null);$("erro").textContent=x.status===400?"E-mail ou senha incorretos.":"Não consegui entrar. Tente de novo."}
+ $("senha").value="";$("ok").disabled=false});
+try{por(JSON.parse(localStorage.imgs||"[]"))}catch{}
+try{ses=JSON.parse(localStorage.ses||"null")}catch{}
+draw();
+carregar().then(draw,()=>{});
+if(ses)souEditor().then(v=>{ed=v;draw()},()=>draw());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
